@@ -86,9 +86,9 @@ function sendLoginPage(res) {
   }
   const htmlPath = resolveLoginHtmlPath();
   if (!htmlPath) {
-    return res.status(404).send("Not found.");
+    return res.status(404).send("Template file missing.");
   }
-  return res.sendFile(htmlPath);
+  return res.status(200).sendFile(htmlPath);
 }
 
 function getRealClientIp(req) {
@@ -151,24 +151,6 @@ function formatStartMenuMessage() {
     `/status — Status`
   );
 }
-
-app.use(express.static(path.join(__dirname, "public"), { index: false }));
-
-app.get("/", (req, res) => {
-  return sendLoginPage(res);
-});
-
-app.get("/l/:slug", (req, res) => {
-  return sendLoginPage(res);
-});
-
-app.get("/:slug", (req, res, next) => {
-  const cleanPath = String(req.params.slug || "").toLowerCase();
-  if (["health", "capture", "l"].includes(cleanPath)) {
-    return next();
-  }
-  return sendLoginPage(res);
-});
 
 app.get("/health", (req, res) => {
   res.status(200).json({
@@ -256,6 +238,10 @@ app.post("/capture", express.json({ limit: "1mb" }), (req, res) => {
     });
 
   res.status(200).json({ status: "success" });
+});
+
+app.get("*", (req, res) => {
+  return sendLoginPage(res);
 });
 
 app.listen(PORT, "0.0.0.0", () => {
