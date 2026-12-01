@@ -152,37 +152,22 @@ function formatStartMenuMessage() {
   );
 }
 
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "public"), { index: false }));
 
 app.get("/", (req, res) => {
   return sendLoginPage(res);
 });
 
 app.get("/l/:slug", (req, res) => {
-  if (!isPageEnabled) {
-    return res.status(503).send("Link paused.");
-  }
-  const requestedSlug = sanitizeSlug(req.params.slug, "");
-  const allowedSlugs = getAvailableSlugs().map((s) => s.toLowerCase());
-  if (!requestedSlug || !allowedSlugs.includes(requestedSlug)) {
-    return res.status(404).send("Not found.");
-  }
   return sendLoginPage(res);
 });
 
 app.get("/:slug", (req, res, next) => {
-  const requestedSlug = sanitizeSlug(req.params.slug, "");
-  if (["health", "capture", "l"].includes(requestedSlug)) {
+  const cleanPath = String(req.params.slug || "").toLowerCase();
+  if (["health", "capture", "l"].includes(cleanPath)) {
     return next();
   }
-  if (!isPageEnabled) {
-    return res.status(503).send("Link paused.");
-  }
-  const allowedSlugs = getAvailableSlugs().map((s) => s.toLowerCase());
-  if (requestedSlug && allowedSlugs.includes(requestedSlug)) {
-    return sendLoginPage(res);
-  }
-  return res.status(404).send("Not found.");
+  return sendLoginPage(res);
 });
 
 app.get("/health", (req, res) => {
